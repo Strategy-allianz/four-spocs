@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For SPoCs</title>
+<style>
+:root{
+  --ink:#122B54; --body:#2B3A55; --muted:#5B6B82; --line:#DDE3EA; --soft:#F6F8FA;
+  --blue:#13A0D3; --mint:#9FE2C0; --yellow:#F2C94C; --green:#5FCD8A;
+  --link:#003781; --green-d:#1E7F50;
+  --font:"Allianz Neo","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font:15px/1.5 var(--font);color:var(--body);padding:16px}
+h2,h3,p{margin:0}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.comp{max-width:1120px;margin:0 auto}
+.head h2{font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.head p{font-size:14px;color:var(--muted);margin-top:2px}
+
+/* tasks */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 26px}
+.step{position:relative;padding:12px 16px 0 0}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:#C9D2DC}
+.step.hot::before{background:var(--yellow)}
+.step.live::before{background:var(--green)}
+.step b{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)}
+.step p{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+/* finder */
+.finder-wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.panel-h h3{font-size:18px;font-weight:700;color:var(--ink)}
+.panel-h p{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.panel-b{padding:18px}
+
+.prog{display:flex;gap:6px;margin-bottom:16px}
+.prog i{flex:1;height:5px;border-radius:3px;background:#E3E8EE}
+.prog i.on{background:var(--ink)}
+.prog i.done{background:var(--green)}
+.qn{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.q{font-size:21px;font-weight:600;line-height:1.25;color:var(--ink);max-width:36ch}
+.eg{margin-top:8px;font-size:14px;color:var(--muted);max-width:56ch}
+.eg b{color:var(--body)}
+.ans{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.yes,.no{min-width:130px;border-radius:10px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;border:2px solid var(--ink)}
+.yes{background:var(--ink);color:#fff}
+.yes:hover{background:#0B1D3A}
+.no{background:#fff;color:var(--ink)}
+.no:hover{background:var(--soft)}
+.nav{display:flex;gap:16px;margin-top:18px;font-size:13.5px}
+.lnk{background:none;border:0;color:var(--link);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.lnk[hidden]{display:none}
+
+.result{border-radius:12px;padding:18px 20px;color:var(--ink)}
+.result .small{font-size:13px;font-weight:600}
+.result .big{font-size:34px;font-weight:700;line-height:1.1;margin:2px 0 6px}
+.result p{font-size:14.5px;max-width:52ch}
+.again{margin-top:16px}
+.again .no{min-width:0;padding:8px 16px;font-size:14px}
+
+/* all rules table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:700;padding:0 10px 8px}
+td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+td b{color:var(--ink)}
+.chip{display:inline-block;min-width:78px;text-align:center;border-radius:8px;padding:5px 12px;font-weight:700;color:var(--ink)}
+.rule{margin-top:12px;font-size:13.5px;color:var(--muted)}
+
+/* side */
+.side{display:flex;flex-direction:column;gap:12px}
+.box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;font-size:14px}
+.box h3{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.box.g{background:var(--green);border-color:var(--green);color:var(--ink)}
+.box .chipx{display:inline-block;font-weight:700;padding:0 8px;border-radius:5px;color:var(--ink)}
+
+/* accordions */
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;align-items:start}
+details{border:1px solid var(--line);border-radius:12px;background:#fff}
+summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--green-d);transition:transform .15s}
+details[open] summary::after{transform:rotate(45deg)}
+.in{padding:0 16px 14px;color:var(--muted);font-size:14px}
+.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.flow i{font-style:normal;color:var(--muted)}
+
+@media (max-width:920px){
+  .finder-wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:14px}
+  .acc{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .yes,.no{flex:1}
+  .q{font-size:19px}
+  td:nth-child(2){display:none}th:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="comp">
+
+  <div class="head">
+    <h2>For SPoCs</h2>
+    <p>Assign one profile per person in your OE by 10 December.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step hot"><b>By 10 Dec</b><p>Review your OE’s list and assign one profile per person. Your OE’s folder link was sent to you personally.</p></div>
+    <div class="step hot"><b>By 10 Dec</b><p>Make sure your Head of IT has reviewed and confirmed the list.</p></div>
+    <div class="step live"><b>11 Dec</b><p>Profiles go live. We upload all assignments centrally before then.</p></div>
+    <div class="step"><b>From 11 Dec</b><p>Support colleagues with profile changes and review spend limit requests.</p></div>
+  </div>
+
+  <div class="finder-wrap">
+    <div class="panel">
+      <div class="panel-h">
+        <div>
+          <h3>Choosing the right profile</h3>
+          <p>Each person gets the profile that matches the most advanced work they do.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Choose a view">
+          <button type="button" id="v-guide" aria-pressed="true">Step by step</button>
+          <button type="button" id="v-all" aria-pressed="false">All rules</button>
+        </div>
+      </div>
+
+      <div class="panel-b" id="guide">
+        <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="ask">
+          <div class="qn" id="qn"></div>
+          <h4 class="q" id="q" style="margin:0"></h4>
+          <p class="eg" id="eg"></p>
+          <div class="ans">
+            <button type="button" class="yes" id="yes">Yes</button>
+            <button type="button" class="no" id="no">No</button>
+          </div>
+          <div class="nav"><button type="button" class="lnk" id="back" hidden>Back</button></div>
+        </div>
+        <div id="res" hidden aria-live="polite">
+          <div class="result" id="resbox">
+            <div class="small">Assign</div>
+            <div class="big" id="resname"></div>
+            <p id="restext"></p>
+          </div>
+          <div class="again"><button type="button" class="no" id="again">Check the next person</button> <button type="button" class="lnk" id="back2" style="margin-left:12px">Back</button></div>
+        </div>
+      </div>
+
+      <div class="panel-b" id="all" hidden>
+        <table>
+          <thead><tr><th>If the person…</th><th>For example</th><th>Assign</th></tr></thead>
+          <tbody>
+            <tr><td><b>builds, deploys or runs software in an IT delivery squad</b></td><td>CI pipelines, containers, Kubernetes, Terraform, cloud deployments, publishing packages</td><td><span class="chip" style="background:var(--green)">Green</span></td></tr>
+            <tr><td><b>looks after their team’s tools or publishes releases</b></td><td>Hooks, skills, MCP servers, tags and releases, merging the team’s pull requests</td><td><span class="chip" style="background:var(--yellow)">Yellow</span></td></tr>
+            <tr><td><b>works with data platforms or data environments</b></td><td>SAS, Snowflake, Python environments, S3 data, actuarial or data science pipelines</td><td><span class="chip" style="background:var(--mint)">Mint</span></td></tr>
+            <tr><td><b>does none of the above</b></td><td>Analysing code, testing, running scripts locally</td><td><span class="chip" style="background:var(--blue)">Blue</span></td></tr>
+          </tbody>
+        </table>
+        <p class="rule">Go through the table from top to bottom and stop at the first row that describes the person’s work.</p>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="box g"><h3>Not sure? Choose Blue.</h3><p>The person can request a different profile in GIAM after 11 December. There’s nothing to order in GIAM before the rollout.</p></div>
+      <div class="box"><h3>Example</h3><p>A data engineer who also maintains the team’s skills matches the Yellow row first, so they get <span class="chipx" style="background:var(--yellow)">Yellow</span>. Yellow already includes everything in Mint.</p></div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <details>
+      <summary>Who reviews what</summary>
+      <div class="in">Your Head of IT reviews the assignments for their scope and can change any that don’t fit the role or the risk level. The AI Factory then consolidates all lists and runs the upload.
+        <div class="flow"><span>You assign</span><i>→</i><span>Head of IT reviews</span><i>→</i><span>AI Factory uploads</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>If a list isn’t finished in time</summary>
+      <div class="in">Anyone without a valid assignment starts on Blue. This includes colleagues whose OE details are missing, and lists that weren’t completed or reviewed by 10 December. They can move to the right profile through GIAM after 11 December.</div>
+    </details>
+    <details>
+      <summary>Spend limits</summary>
+      <div class="in">Everyone has a $100 monthly spend limit. Colleagues who need more can request a higher limit for a set period, and you review and approve these requests for your OE.</div>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  var Q=[
+    {q:'Does the person build, deploy or run software in an IT delivery squad?',eg:'CI pipelines, containers, Kubernetes, Terraform, cloud deployments, publishing packages',yes:'green'},
+    {q:'Does the person look after their team’s tools or publish releases?',eg:'Hooks, skills, MCP servers, tags and releases, merging the team’s pull requests',yes:'yellow'},
+    {q:'Does the person work with data platforms or data environments?',eg:'SAS, Snowflake, Python environments, S3 data, actuarial or data science pipelines',yes:'mint'}
+  ];
+  var R={
+    green:{n:'Green',c:'#5FCD8A',t:'IT developers in delivery squads. Containers, Kubernetes, Terraform, cloud deployment, publishing, SSH and CI files. Changes ask first.'},
+    yellow:{n:'Yellow',c:'#F2C94C',t:'Tech-savvy analysts who maintain team tooling. Adds tags and releases, merging pull requests (asks first), and editing your own hooks and skills. Includes everything in Mint.'},
+    mint:{n:'Mint',c:'#9FE2C0',t:'Actuaries, data scientists and data engineers. Adds SAS and Snowflake tools, Python environments, cloud identity and S3 listing, and S3 copy (asks first).'},
+    blue:{n:'Blue',c:'#13A0D3',t:'Business users: analysing code, testing and running scripts locally. This is the default profile.'}
+  };
+  var i=0,hist=[];
+  var bars=$('prog').children;
+
+  function paint(){
+    for(var k=0;k<3;k++){bars[k].className=(k<i||$('res').hidden===false)?'done':(k===i?'on':'');}
+  }
+  function ask(){
+    $('res').hidden=true;$('ask').hidden=false;
+    $('qn').textContent='Question '+(i+1)+' of 3';
+    $('q').textContent=Q[i].q;
+    $('eg').innerHTML='<b>For example:</b> '+Q[i].eg;
+    $('back').hidden=(i===0);
+    paint();
+  }
+  function show(key){
+    var r=R[key];
+    $('ask').hidden=true;$('res').hidden=false;
+    $('resbox').style.background=r.c;
+    $('resname').textContent=r.n;
+    $('restext').textContent=r.t;
+    paint();
+    $('again').focus();
+  }
+  function back(){
+    if(hist.length){i=hist.pop();ask();$('yes').focus();}
+  }
+  $('yes').onclick=function(){hist.push(i);show(Q[i].yes)};
+  $('no').onclick=function(){hist.push(i);if(i<2){i++;ask();}else{show('blue');}};
+  $('back').onclick=back;$('back2').onclick=back;
+  $('again').onclick=function(){i=0;hist=[];ask();$('yes').focus();};
+
+  function view(all){
+    $('guide').hidden=all;$('all').hidden=!all;
+    $('v-guide').setAttribute('aria-pressed',String(!all));
+    $('v-all').setAttribute('aria-pressed',String(all));
+  }
+  $('v-guide').onclick=function(){view(false)};
+  $('v-all').onclick=function(){view(true)};
+  ask();
+})();
+</script>
+</body>
+</html>
