@@ -10,26 +10,31 @@
   --blue:#13A0D3; --mint:#9FE2C0; --yellow:#F2C94C; --green:#5FCD8A;
   --link:#003781; --green-d:#1E7F50;
   --font:"Allianz Neo","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:#fff}
 body{font:15px/1.5 var(--font);color:var(--body);padding:16px}
-h2,h3,p{margin:0}
+h2,h3,h4,p{margin:0}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .comp{max-width:1120px;margin:0 auto}
 .head h2{font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .head p{font-size:14px;color:var(--muted);margin-top:2px}
+code,.mono{font-family:var(--mono);font-size:12.5px}
 
-/* tasks */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 26px}
-.step{position:relative;padding:12px 16px 0 0}
-.step::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:#C9D2DC}
-.step.hot::before{background:var(--yellow)}
-.step.live::before{background:var(--green)}
-.step b{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)}
-.step p{font-size:13.5px;color:var(--muted);margin-top:2px}
+/* what you do now */
+.now{margin:18px 0 24px}
+.now-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.now-h h3{font-size:17px;font-weight:700;color:var(--ink)}
+.badge{font-size:11.5px;font-weight:700;background:var(--yellow);color:var(--ink);border-radius:999px;padding:1px 10px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{border-top:4px solid var(--yellow);padding-top:10px}
+.step i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:13px;margin-bottom:6px}
+.step b{display:block;font-size:14.5px;color:var(--ink);line-height:1.3}
+.step p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.step code{background:#EEF2F6;border-radius:5px;padding:0 5px;color:var(--ink)}
 
 /* finder */
 .finder-wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start}
@@ -41,13 +46,12 @@ button{font:inherit}
 .seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .panel-b{padding:18px}
-
 .prog{display:flex;gap:6px;margin-bottom:16px}
 .prog i{flex:1;height:5px;border-radius:3px;background:#E3E8EE}
 .prog i.on{background:var(--ink)}
 .prog i.done{background:var(--green)}
 .qn{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
-.q{font-size:21px;font-weight:600;line-height:1.25;color:var(--ink);max-width:36ch}
+.q{font-size:21px;font-weight:600;line-height:1.25;color:var(--ink);max-width:36ch;margin:0}
 .eg{margin-top:8px;font-size:14px;color:var(--muted);max-width:56ch}
 .eg b{color:var(--body)}
 .ans{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
@@ -59,54 +63,97 @@ button{font:inherit}
 .nav{display:flex;gap:16px;margin-top:18px;font-size:13.5px}
 .lnk{background:none;border:0;color:var(--link);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
 .lnk[hidden]{display:none}
-
 .result{border-radius:12px;padding:18px 20px;color:var(--ink)}
 .result .small{font-size:13px;font-weight:600}
 .result .big{font-size:34px;font-weight:700;line-height:1.1;margin:2px 0 6px}
 .result p{font-size:14.5px;max-width:52ch}
+.role{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(18,43,84,.25)}
+.role span{font-size:13px;font-weight:600}
+.role code{background:rgba(255,255,255,.65);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;color:var(--ink)}
+.copy{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:12.5px;border-radius:8px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:var(--ink);color:#fff}
 .again{margin-top:16px}
 .again .no{min-width:0;padding:8px 16px;font-size:14px}
 
-/* all rules table */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:700;padding:0 10px 8px}
 td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
-td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 td b{color:var(--ink)}
+td .mono{display:block;margin-top:5px;color:var(--muted);font-size:11.5px}
 .chip{display:inline-block;min-width:78px;text-align:center;border-radius:8px;padding:5px 12px;font-weight:700;color:var(--ink)}
 .rule{margin-top:12px;font-size:13.5px;color:var(--muted)}
 
-/* side */
 .side{display:flex;flex-direction:column;gap:12px}
 .box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;font-size:14px}
 .box h3{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--ink)}
 .box.g{background:var(--green);border-color:var(--green);color:var(--ink)}
-.box .chipx{display:inline-block;font-weight:700;padding:0 8px;border-radius:5px;color:var(--ink)}
+.box code{background:#EEF2F6;border-radius:5px;padding:0 6px;color:var(--ink)}
 
-/* accordions */
-.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;align-items:start}
-details{border:1px solid var(--line);border-radius:12px;background:#fff}
-summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px;line-height:1;color:var(--green-d);transition:transform .15s}
-details[open] summary::after{transform:rotate(45deg)}
-.in{padding:0 16px 14px;color:var(--muted);font-size:14px}
-.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink)}
-.flow span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-.flow i{font-style:normal;color:var(--muted)}
+/* tabs */
+.tabs-wrap{margin-top:24px}
+.tabs-wrap>h3{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;font-weight:600;font-size:14px;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
+.tabs button:hover{color:var(--ink)}
+.tp{padding:18px 0 4px}
+.tp[hidden]{display:none}
+.rulebar{margin-top:16px;padding:10px 14px;border-left:4px solid var(--green);background:#F3FAF6;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink)}
+
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.link{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.link:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);background:#fff;z-index:1;line-height:1}
+.link .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--ink);font-weight:700;font-size:13px;margin-bottom:8px}
+.link .who{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.link h4{font-size:15px;color:var(--ink);line-height:1.3;margin-bottom:4px}
+.link p{font-size:13.5px;color:var(--muted)}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:3px;background:#C9D2DC}
+.tl div{position:relative;text-align:center;padding:0 8px}
+.tl i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin:0 auto 10px;position:relative}
+.tl .hot i{border-color:var(--yellow)}
+.tl small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tl b{display:block;font-size:14px;color:var(--ink);line-height:1.3;margin:2px 0}
+.tl span{font-size:13px;color:var(--muted)}
+
+.fb{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.fbq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft);font-size:14px;margin-bottom:10px}
+.fbq b{display:block;color:var(--ink);font-size:15px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.o{border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink)}
+.o small{display:block;font-size:11.5px;font-weight:700;margin-bottom:2px}
+.o b{display:block;font-size:15px;margin-bottom:3px}
+.o.y{background:#E1F5EA}.o.n{background:#D5EEF8}
+.cases{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.cases h4{font-size:15px;color:var(--ink);margin-bottom:6px}
+.cases ul{margin:0;padding-left:18px;color:var(--muted)}
+.cases li{margin-bottom:5px}
+
+.after{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.as{position:relative;padding:14px 16px 14px 22px;background:var(--soft);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-right:-6px}
+.as:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.as:last-child{background:var(--green);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%);margin-right:0}
+.as b{display:block;font-size:14.5px;color:var(--ink);line-height:1.3}
+.as p{font-size:13px;color:var(--muted);margin-top:3px;padding-right:12px}
+.as:last-child p{color:var(--ink)}
+.h24{display:flex;gap:16px;align-items:center;margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.h24 b{font-size:28px;color:var(--ink);line-height:1}
+.h24 span{font-size:14px;color:var(--muted)}
 
 @media (max-width:920px){
-  .finder-wrap{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:14px}
-  .acc{grid-template-columns:1fr}
+  .finder-wrap,.fb{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .chain{grid-template-columns:1fr 1fr}.link:not(:last-child)::after{display:none}
+  .after{grid-template-columns:1fr 1fr;row-gap:8px}.as,.as:first-child,.as:last-child{clip-path:none;margin:0;border-radius:10px;padding:12px 16px}
+  .tl{grid-template-columns:1fr;gap:14px}.tl::before{display:none}.tl div{text-align:left;padding-left:34px}.tl i{position:absolute;left:0;top:2px;margin:0}
 }
 @media (max-width:560px){
-  .steps{grid-template-columns:1fr}
+  .steps,.chain,.after,.out{grid-template-columns:1fr}
   .yes,.no{flex:1}
   .q{font-size:19px}
   td:nth-child(2){display:none}th:nth-child(2){display:none}
 }
-@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -114,22 +161,26 @@ details[open] summary::after{transform:rotate(45deg)}
 
   <div class="head">
     <h2>For SPoCs</h2>
-    <p>Assign one profile per person in your OE by 10 December.</p>
+    <p>SPoCs assign profiles, and Heads of IT can veto before the upload.</p>
   </div>
 
-  <div class="steps">
-    <div class="step hot"><b>By 10 Dec</b><p>Review your OE’s list and assign one profile per person. Your OE’s folder link was sent to you personally.</p></div>
-    <div class="step hot"><b>By 10 Dec</b><p>Make sure your Head of IT has reviewed and confirmed the list.</p></div>
-    <div class="step live"><b>11 Dec</b><p>Profiles go live. We upload all assignments centrally before then.</p></div>
-    <div class="step"><b>From 11 Dec</b><p>Support colleagues with profile changes and review spend limit requests.</p></div>
+  <div class="now">
+    <div class="now-h"><h3>What you do now</h3><span class="badge">By 10 Dec</span></div>
+    <div class="steps">
+      <div class="step"><i>1</i><b>List your Claude Code users</b><p>Everyone in your OE who uses Claude Code today.</p></div>
+      <div class="step"><i>2</i><b>Run each person through the tree</b><p>Stop at the first yes. Not sure? Start with Blue.</p></div>
+      <div class="step"><i>3</i><b>Order the role, if not Blue</b><p>The user orders it in GIAM self-service. Line manager and group owner approve.</p></div>
+      <div class="step"><i>4</i><b>One role per person</b><p>Remove the old role when someone moves up or down.</p></div>
+      <div class="step"><i>5</i><b>Users check after /login</b><p><code>/status</code> shows the profile that applies.</p></div>
+    </div>
   </div>
 
   <div class="finder-wrap">
     <div class="panel">
       <div class="panel-h">
         <div>
-          <h3>Choosing the right profile</h3>
-          <p>Each person gets the profile that matches the most advanced work they do.</p>
+          <h3>Three questions place every user in exactly one profile</h3>
+          <p>Start at the top and stop at the first yes.</p>
         </div>
         <div class="seg" role="group" aria-label="Choose a view">
           <button type="button" id="v-guide" aria-pressed="true">Step by step</button>
@@ -141,7 +192,7 @@ details[open] summary::after{transform:rotate(45deg)}
         <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="ask">
           <div class="qn" id="qn"></div>
-          <h4 class="q" id="q" style="margin:0"></h4>
+          <h4 class="q" id="q"></h4>
           <p class="eg" id="eg"></p>
           <div class="ans">
             <button type="button" class="yes" id="yes">Yes</button>
@@ -154,6 +205,7 @@ details[open] summary::after{transform:rotate(45deg)}
             <div class="small">Assign</div>
             <div class="big" id="resname"></div>
             <p id="restext"></p>
+            <div class="role"><span id="rolelbl">Order</span><code id="rolename"></code><button type="button" class="copy" id="copy">Copy</button></div>
           </div>
           <div class="again"><button type="button" class="no" id="again">Check the next person</button> <button type="button" class="lnk" id="back2" style="margin-left:12px">Back</button></div>
         </div>
@@ -161,39 +213,84 @@ details[open] summary::after{transform:rotate(45deg)}
 
       <div class="panel-b" id="all" hidden>
         <table>
-          <thead><tr><th>If the person…</th><th>For example</th><th>Assign</th></tr></thead>
+          <thead><tr><th>Does the person…</th><th>For example</th><th>Assign</th></tr></thead>
           <tbody>
-            <tr><td><b>builds, deploys or runs software in an IT delivery squad</b></td><td>CI pipelines, containers, Kubernetes, Terraform, cloud deployments, publishing packages</td><td><span class="chip" style="background:var(--green)">Green</span></td></tr>
-            <tr><td><b>looks after their team’s tools or publishes releases</b></td><td>Hooks, skills, MCP servers, tags and releases, merging the team’s pull requests</td><td><span class="chip" style="background:var(--yellow)">Yellow</span></td></tr>
-            <tr><td><b>works with data platforms or data environments</b></td><td>SAS, Snowflake, Python environments, S3 data, actuarial or data science pipelines</td><td><span class="chip" style="background:var(--mint)">Mint</span></td></tr>
-            <tr><td><b>does none of the above</b></td><td>Analysing code, testing, running scripts locally</td><td><span class="chip" style="background:var(--blue)">Blue</span></td></tr>
+            <tr><td><b>build, deploy or operate software in an IT delivery squad?</b></td><td>CI pipelines, containers, Kubernetes, Terraform, cloud deployments, package publishing</td><td><span class="chip" style="background:var(--green)">Green</span><span class="mono">AZT_GLO_AIF_ClaudeCodeGreen</span></td></tr>
+            <tr><td><b>maintain team tooling or publish releases?</b></td><td>Hooks, skills, MCP servers, tags and releases, merging team pull requests</td><td><span class="chip" style="background:var(--yellow)">Yellow</span><span class="mono">AZT_GLO_AIF_ClaudeCodeYellow</span></td></tr>
+            <tr><td><b>work on data platforms or data environments?</b></td><td>SAS, Snowflake, uv or conda environments, S3 data, actuarial or data science pipelines</td><td><span class="chip" style="background:var(--mint)">Mint</span><span class="mono">AZT_GLO_AIF_ClaudeCodeMint</span></td></tr>
+            <tr><td><b>None of the above</b></td><td>Read, analyse, test, scripts, git and pull requests</td><td><span class="chip" style="background:var(--blue)">Blue</span><span class="mono">AZT_GLO_AIF_ClaudeCode</span></td></tr>
           </tbody>
         </table>
-        <p class="rule">Go through the table from top to bottom and stop at the first row that describes the person’s work.</p>
+        <p class="rule">Start at the top and stop at the first yes. One profile per person; each profile includes everything below it.</p>
       </div>
     </div>
 
     <div class="side">
-      <div class="box g"><h3>Not sure? Choose Blue.</h3><p>The person can request a different profile in GIAM after 11 December. There’s nothing to order in GIAM before the rollout.</p></div>
-      <div class="box"><h3>Example</h3><p>A data engineer who also maintains the team’s skills matches the Yellow row first, so they get <span class="chipx" style="background:var(--yellow)">Yellow</span>. Yellow already includes everything in Mint.</p></div>
+      <div class="box g"><h3>Not sure? Start with Blue.</h3><p>Stop at the first yes. One profile per person; each profile includes everything below it.</p></div>
     </div>
   </div>
 
-  <div class="acc">
-    <details>
-      <summary>Who reviews what</summary>
-      <div class="in">Your Head of IT reviews the assignments for their scope and can change any that don’t fit the role or the risk level. The AI Factory then consolidates all lists and runs the upload.
-        <div class="flow"><span>You assign</span><i>→</i><span>Head of IT reviews</span><i>→</i><span>AI Factory uploads</span></div>
+  <div class="tabs-wrap">
+    <h3>How the assignment works</h3>
+    <div class="tabs" role="tablist" aria-label="Assignment process">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Who does what</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Timeline</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false">Without a valid assignment</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false">After the rollout</button>
+    </div>
+
+    <div class="tp" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="chain">
+        <div class="link"><div class="n">1</div><div class="who">Business SPoC · per OE</div><h4>Assign a profile to each user</h4><p>Review the OE user list and pick the profile that matches each user’s role and required capabilities.</p></div>
+        <div class="link"><div class="n">2</div><div class="who">Business SPoC · per OE</div><h4>Return the completed list</h4><p>Complete the list before the review cycle closes, so the Head of IT can review it in time.</p></div>
+        <div class="link"><div class="n">3</div><div class="who">Head of IT · vertical head</div><h4>Review and veto</h4><p>Review assignments for your scope and veto any that do not fit the role or risk level. Confirm the list to the AI Factory.</p></div>
+        <div class="link"><div class="n">4</div><div class="who">AI Factory · admin</div><h4>Consolidate and upload</h4><p>Consolidate the reviewed lists and run the IAM bulk upload, around 9/10 December 2026.</p></div>
       </div>
-    </details>
-    <details>
-      <summary>If a list isn’t finished in time</summary>
-      <div class="in">Anyone without a valid assignment starts on Blue. This includes colleagues whose OE details are missing, and lists that weren’t completed or reviewed by 10 December. They can move to the right profile through GIAM after 11 December.</div>
-    </details>
-    <details>
-      <summary>Spend limits</summary>
-      <div class="in">Everyone has a $100 monthly spend limit. Colleagues who need more can request a higher limit for a set period, and you review and approve these requests for your OE.</div>
-    </details>
+      <div class="rulebar">The Head of IT can override any assignment that does not fit the role or the risk level.</div>
+    </div>
+
+    <div class="tp" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="tl">
+        <div><i></i><small>Immediate</small><b>Finalize master list and OE metadata</b><span>AI Factory</span></div>
+        <div class="hot"><i></i><small>Before bulk provisioning</small><b>SPoC review and profile assignment</b><span>Business SPoCs</span></div>
+        <div class="hot"><i></i><small>Before consolidation</small><b>Head of IT review and veto</b><span>Heads of IT</span></div>
+        <div><i></i><small>Around 9/10 Dec 2026</small><b>Consolidate reviewed lists</b><span>AI Factory</span></div>
+        <div><i></i><small>Around 9/10 Dec 2026</small><b>Bulk upload via IAM</b><span>FCP DevSecOps Team / IAM process</span></div>
+      </div>
+      <div class="rulebar">Unresolved users are uploaded with Blue as the fallback profile.</div>
+    </div>
+
+    <div class="tp" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div class="fb">
+        <div>
+          <div class="fbq"><b>Does the user have a valid assignment from the SPoC and the Head of IT?</b>Missing OE metadata or an incomplete review means no valid assignment.</div>
+          <div class="out">
+            <div class="o y"><small>Yes · assigned profile</small><b>Green, yellow, mint or blue</b>The upload uses the profile the SPoC chose and the Head of IT confirmed.</div>
+            <div class="o n"><small>No · Blue fallback</small><b>Blue profile by default</b>The upload uses Blue for users with missing or unreliable OE metadata, or without a completed review.</div>
+          </div>
+        </div>
+        <div class="cases">
+          <h4>Cases that fall back to Blue</h4>
+          <ul>
+            <li>About 1,400 users have missing or unreliable OE metadata at the time of the meeting.</li>
+            <li>SPoC not finished: the user’s OE list was not completed in time.</li>
+            <li>Head of IT not finished: the review for the user’s scope was not completed in time.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rulebar">If the SPoC or Head of IT misses the review cycle, the affected users get the Blue profile.</div>
+    </div>
+
+    <div class="tp" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+      <div class="after">
+        <div class="as"><b>1 · Request in GIAM</b><p>The user requests the new profile, for example from Blue to Yellow.</p></div>
+        <div class="as"><b>2 · Line manager approves</b><p>The line manager approves the request.</p></div>
+        <div class="as"><b>3 · Service owner approves</b><p>The service owner approves the request.</p></div>
+        <div class="as"><b>4 · Access granted</b><p>Access is normally available within about 24 hours after approval.</p></div>
+      </div>
+      <div class="h24"><b>24 hours</b><span>Normal wait from approval to access. Two approvals are needed first: the line manager and the service owner.</span></div>
+      <div class="rulebar">Profile changes after the rollout go through GIAM and need both approvals.</div>
+    </div>
   </div>
 </div>
 
@@ -202,22 +299,20 @@ details[open] summary::after{transform:rotate(45deg)}
   var $=function(id){return document.getElementById(id)};
 
   var Q=[
-    {q:'Does the person build, deploy or run software in an IT delivery squad?',eg:'CI pipelines, containers, Kubernetes, Terraform, cloud deployments, publishing packages',yes:'green'},
-    {q:'Does the person look after their team’s tools or publish releases?',eg:'Hooks, skills, MCP servers, tags and releases, merging the team’s pull requests',yes:'yellow'},
-    {q:'Does the person work with data platforms or data environments?',eg:'SAS, Snowflake, Python environments, S3 data, actuarial or data science pipelines',yes:'mint'}
+    {q:'Does the person build, deploy or operate software in an IT delivery squad?',eg:'CI pipelines, containers, Kubernetes, Terraform, cloud deployments, package publishing',yes:'green'},
+    {q:'Do they maintain team tooling or publish releases?',eg:'Hooks, skills, MCP servers, tags and releases, merging team pull requests',yes:'yellow'},
+    {q:'Do they work on data platforms or data environments?',eg:'SAS, Snowflake, uv or conda environments, S3 data, actuarial or data science pipelines',yes:'mint'}
   ];
   var R={
-    green:{n:'Green',c:'#5FCD8A',t:'IT developers in delivery squads. Containers, Kubernetes, Terraform, cloud deployment, publishing, SSH and CI files. Changes ask first.'},
-    yellow:{n:'Yellow',c:'#F2C94C',t:'Tech-savvy analysts who maintain team tooling. Adds tags and releases, merging pull requests (asks first), and editing your own hooks and skills. Includes everything in Mint.'},
-    mint:{n:'Mint',c:'#9FE2C0',t:'Actuaries, data scientists and data engineers. Adds SAS and Snowflake tools, Python environments, cloud identity and S3 listing, and S3 copy (asks first).'},
-    blue:{n:'Blue',c:'#13A0D3',t:'Business users: analysing code, testing and running scripts locally. This is the default profile.'}
+    green:{n:'Green',c:'#5FCD8A',role:'AZT_GLO_AIF_ClaudeCodeGreen',l:'Order',t:'IT developers in delivery squads. Containers, Kubernetes, Terraform, cloud deployments, publishing, SSH and CI files. Changes ask first.'},
+    yellow:{n:'Yellow',c:'#F2C94C',role:'AZT_GLO_AIF_ClaudeCodeYellow',l:'Order',t:'Tech-savvy business analysts who maintain team tooling. Adds tags and releases (asks first), merging pull requests (asks first), container build and run, and Claude editing your own hooks and skills. Includes everything in Mint.'},
+    mint:{n:'Mint',c:'#9FE2C0',role:'AZT_GLO_AIF_ClaudeCodeMint',l:'Order',t:'Actuaries, data scientists, data engineers and process mining. Adds SAS and Snowflake CLIs, uv and conda environments, cloud identity and S3 listing, S3 copy (asks first) and GitHub issues. Includes everything in Blue.'},
+    blue:{n:'Blue',c:'#13A0D3',role:'AZT_GLO_AIF_ClaudeCode',l:'Default role',t:'Business analysts, product owners, requirements engineers and most other users. Read, analyse, test, scripts, git and pull requests.'}
   };
-  var i=0,hist=[];
+  var i=0,hist=[],cur=null;
   var bars=$('prog').children;
 
-  function paint(){
-    for(var k=0;k<3;k++){bars[k].className=(k<i||$('res').hidden===false)?'done':(k===i?'on':'');}
-  }
+  function paint(){for(var k=0;k<3;k++){bars[k].className=(k<i||$('res').hidden===false)?'done':(k===i?'on':'');}}
   function ask(){
     $('res').hidden=true;$('ask').hidden=false;
     $('qn').textContent='Question '+(i+1)+' of 3';
@@ -227,21 +322,32 @@ details[open] summary::after{transform:rotate(45deg)}
     paint();
   }
   function show(key){
-    var r=R[key];
+    var r=R[key];cur=r;
     $('ask').hidden=true;$('res').hidden=false;
     $('resbox').style.background=r.c;
     $('resname').textContent=r.n;
     $('restext').textContent=r.t;
+    $('rolelbl').textContent=r.l;
+    $('rolename').textContent=r.role;
+    $('copy').textContent='Copy';
     paint();
     $('again').focus();
   }
-  function back(){
-    if(hist.length){i=hist.pop();ask();$('yes').focus();}
-  }
+  function back(){if(hist.length){i=hist.pop();ask();$('yes').focus();}}
   $('yes').onclick=function(){hist.push(i);show(Q[i].yes)};
   $('no').onclick=function(){hist.push(i);if(i<2){i++;ask();}else{show('blue');}};
   $('back').onclick=back;$('back2').onclick=back;
   $('again').onclick=function(){i=0;hist=[];ask();$('yes').focus();};
+
+  $('copy').onclick=function(){
+    var txt=cur.role,btn=$('copy');
+    function ok(){btn.textContent='Copied'}
+    function fallback(){
+      try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}
+      catch(e){btn.textContent='Select and copy'}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fallback);}else{fallback();}
+  };
 
   function view(all){
     $('guide').hidden=all;$('all').hidden=!all;
@@ -250,6 +356,27 @@ details[open] summary::after{transform:rotate(45deg)}
   }
   $('v-guide').onclick=function(){view(false)};
   $('v-all').onclick=function(){view(true)};
+
+  // tabs
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t){
+    tabs.forEach(function(x){
+      var on=(x===t);
+      x.setAttribute('aria-selected',String(on));
+      x.tabIndex=on?0:-1;
+      $(x.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,idx){
+    t.onclick=function(){pick(t)};
+    t.onkeydown=function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=tabs[(idx+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(idx+tabs.length-1)%tabs.length];
+      if(n){pick(n);n.focus();e.preventDefault();}
+    };
+  });
+  pick(tabs[0]);
   ask();
 })();
 </script>
